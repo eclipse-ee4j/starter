@@ -1,0 +1,151 @@
+{
+    "name": "starter-for-jakarta-ee",
+    "displayName": "Starter for Jakarta EE",
+    "description": "Create Jakarta EE projects with the Eclipse Starter for Jakarta EE (start.jakarta.ee) without leaving VS Code.",
+    "version": "0.1.0",
+    "publisher": "eclipse-ee4j",
+    "license": "EPL-2.0",
+    "icon": "images/icon.png",
+    "homepage": "https://start.jakarta.ee",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/eclipse-ee4j/starter.git",
+        "directory": "vscode-extension"
+    },
+    "bugs": {
+        "url": "https://github.com/eclipse-ee4j/starter/issues"
+    },
+    "engines": {
+        "vscode": "^1.95.0"
+    },
+    "categories": [
+        "Programming Languages",
+        "Other"
+    ],
+    "keywords": [
+        "jakarta",
+        "jakarta ee",
+        "java",
+        "maven",
+        "starter",
+        "archetype",
+        "glassfish",
+        "open liberty",
+        "payara",
+        "tomee",
+        "wildfly"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "starterForJakartaEE.createProject",
+                "title": "Create Jakarta EE Project...",
+                "shortTitle": "Jakarta EE Project",
+                "category": "Starter for Jakarta EE"
+            },
+            {
+                "command": "starterForJakartaEE.openWebsite",
+                "title": "Open start.jakarta.ee",
+                "category": "Starter for Jakarta EE"
+            }
+        ],
+        "menus": {
+            "explorer/context": [
+                {
+                    "command": "starterForJakartaEE.createProject",
+                    "when": "explorerResourceIsFolder",
+                    "group": "navigation@99"
+                }
+            ],
+            "file/newFile": [
+                {
+                    "command": "starterForJakartaEE.createProject"
+                }
+            ]
+        },
+        "configuration": {
+            "title": "Starter for Jakarta EE",
+            "properties": {
+                "starterForJakartaEE.generator": {
+                    "type": "string",
+                    "enum": [
+                        "start.jakarta.ee",
+                        "maven"
+                    ],
+                    "enumDescriptions": [
+                        "Generate projects with the hosted starter at the configured service URL. Needs no local Maven installation.",
+                        "Generate projects locally with the Starter for Jakarta EE Maven Archetype. Needs Maven and network access to Maven Central."
+                    ],
+                    "default": "start.jakarta.ee",
+                    "description": "How projects are generated."
+                },
+                "starterForJakartaEE.serviceUrl": {
+                    "type": "string",
+                    "format": "uri",
+                    "default": "https://start.jakarta.ee",
+                    "description": "The URL of the hosted Starter for Jakarta EE, for example a locally running instance of the starter UI."
+                },
+                "starterForJakartaEE.maven.executable": {
+                    "type": "string",
+                    "default": "",
+                    "markdownDescription": "The Maven executable used when `#starterForJakartaEE.generator#` is `maven`. Defaults to `mvn` on the `PATH`."
+                },
+                "starterForJakartaEE.maven.javaHome": {
+                    "type": "string",
+                    "default": "",
+                    "markdownDescription": "The JDK Maven runs with when `#starterForJakartaEE.generator#` is `maven` (sets `JAVA_HOME`). Leave empty to use Maven's default. The Maven Archetype plugin may not run on the newest JDKs."
+                },
+                "starterForJakartaEE.maven.archetypeVersion": {
+                    "type": "string",
+                    "default": "2.9.0",
+                    "markdownDescription": "The version of the `org.eclipse.starter:jakarta-starter` Maven Archetype used when `#starterForJakartaEE.generator#` is `maven`."
+                },
+                "starterForJakartaEE.defaultGroupId": {
+                    "type": "string",
+                    "default": "org.eclipse",
+                    "description": "The group ID suggested for a new project. The last group ID used is suggested once you have created a project."
+                },
+                "starterForJakartaEE.defaultArtifactId": {
+                    "type": "string",
+                    "default": "jakartaee-hello-world",
+                    "description": "The artifact ID suggested for a new project."
+                },
+                "starterForJakartaEE.openProjectAfterGeneration": {
+                    "type": "string",
+                    "enum": [
+                        "ask",
+                        "openInCurrentWindow",
+                        "openInNewWindow",
+                        "addToWorkspace",
+                        "none"
+                    ],
+                    "enumDescriptions": [
+                        "Ask what to do with the new project.",
+                        "Open the new project in the current window.",
+                        "Open the new project in a new window.",
+                        "Add the new project to the current workspace.",
+                        "Do nothing."
+                    ],
+                    "default": "ask",
+                    "description": "What to do once a project has been created."
+                }
+            }
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "pretest": "npm run compile",
+        "test": "node --test out/test/",
+        "test:live": "npm run compile && STARTER_LIVE_TESTS=1 node --test out/test/",
+        "package": "vsce package"
+    },
+    "devDependencies": {
+        "@types/node": "^20.19.0",
+        "@types/vscode": "~1.95.0",
+        "@vscode/vsce": "^4.1.1",
+        "typescript": "^5.9.0"
+    }
+}

@@ -49,6 +49,10 @@ mvn clean package wildfly:dev --file ui/pom.xml
 Once WildFly starts, please go to 
 [http://localhost:8080/jakarta-starter-ui/](http://localhost:8080/jakarta-starter-ui/). Unzip the file the UI generates and follow the README.md in the unzipped directory.
 
+## VS Code Extension
+
+The [vscode-extension](vscode-extension) directory contains the Starter for Jakarta EE extension for Visual Studio Code. It creates the same projects from within VS Code, using either [start.jakarta.ee](https://start.jakarta.ee) or the Maven Archetype. See its [README](vscode-extension/README.md) for how to build and run it.
+
 ## Contributing
 
 We welcome contributions to the project in many forms. Please see the 
