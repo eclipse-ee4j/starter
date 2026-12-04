@@ -138,8 +138,8 @@
         "compile": "tsc -p ./",
         "watch": "tsc -watch -p ./",
         "pretest": "npm run compile",
-        "test": "node --test out/test/",
-        "test:live": "npm run compile && STARTER_LIVE_TESTS=1 node --test out/test/",
+        "test": "node --test \"out/test/**/*.test.js\"",
+        "test:live": "npm run compile && STARTER_LIVE_TESTS=1 node --test \"out/test/**/*.test.js\"",
         "package": "vsce package"
     },
     "devDependencies": {
