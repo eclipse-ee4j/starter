@@ -3,7 +3,7 @@
     "displayName": "Starter for Jakarta EE",
     "description": "Create Jakarta EE projects with the Eclipse Starter for Jakarta EE (start.jakarta.ee) without leaving VS Code.",
     "version": "0.1.0",
-    "publisher": "eclipse-ee4j",
+    "publisher": "ee4j-starter",
     "license": "EPL-2.0",
     "icon": "images/icon.png",
     "homepage": "https://start.jakarta.ee",
