@@ -106,11 +106,11 @@
     #if (${javaVersion} == '21')
         #set ($baseImage = "icr.io/appcafe/open-liberty:full-java21-openj9-ubi-minimal")
     #elseif (${javaVersion} == '17')
-        #set ($baseImage = "icr.io/appcafe/open-liberty:full-java17-openj9-ubi")
+        #set ($baseImage = "icr.io/appcafe/open-liberty:full-java17-openj9-ubi-minimal")
     #elseif (${javaVersion} == '11')
-        #set ($baseImage = "icr.io/appcafe/open-liberty:full-java11-openj9-ubi")
+        #set ($baseImage = "icr.io/appcafe/open-liberty:full-java11-openj9-ubi-minimal")
     #elseif (${javaVersion} == '8')
-        #set ($baseImage = "icr.io/appcafe/open-liberty:full-java8-openj9-ubi")
+        #set ($baseImage = "icr.io/appcafe/open-liberty:full-java8-openj9-ubi-minimal")
     #else
         #set ($baseImage = "icr.io/appcafe/open-liberty")
     #end
